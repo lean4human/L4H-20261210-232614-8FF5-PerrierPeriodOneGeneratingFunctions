@@ -24,6 +24,30 @@
           "value": "对任意维数，周期一递推的首、末坐标序列都有有理普通生成函数，且共用一个显式分母。两个分子分别记录初始向量对生成函数的影响。"
         }
       },
+      "review": {
+        "boundary_cases": "For dimension one the parameter family is empty. The two coordinate indices coincide and the first-coordinate transition keeps the sequence constant at one. The denominator is one minus the series variable, and both numerators are one.",
+        "correspondence": {
+          "conclusion": "The target asserts both product identities in the positive direction for each recurrence solution. The denominator has constant coefficient one, so each identity recovers its displayed quotient.",
+          "correspondence": "The two printed numerators and common denominator are expressed as finite sums, with the same signs and exponents after translating the indices. Multiplication by the common denominator gives the same two identities in formal power series.",
+          "definitions": "The source coordinate and parameter labels start at one. Lean starts these labels at zero and uses natural index zero for source time minus one. The series retains the paper’s initial vector as its constant coefficients.",
+          "hypotheses": "The coefficients are constant in time. The initial vector starts with one and then lists all initial parameters. At each step the last coordinate becomes the first, while each successor coordinate uses the preceding coordinate and its own fixed coefficient times the last.",
+          "reviewer": "site-review-US93qSTK6yzA4z08xo9qZqT9iIpmurWGqgNl0ED2LVM",
+          "scope": "The integral companion-matrix setting of the paper is included in the explicit commutative-ring generalization. The conjecture about the general scalar recurrence in equation seven and the classification question have separate source locations and conclusions.",
+          "source_statement": "Rachel Perrier, Section 5, printed pages 14 and 15, gives the period-one initial vector and recurrence and conjectures the two displayed generating functions on page 15. The shift is defined on pages 8 and 12."
+        },
+        "dependencies": "The target uses Mathlib formal power series and finite sums. The denominator is a unit by its constant coefficient, and the statement requires neither convergence nor a field structure. The fixed Trureturing result covers the same hypotheses and both identities.",
+        "domains": "The coefficient ring is any commutative ring with identity. Its elements are the recurrence parameters and sequence entries. The natural dimension parameter plus one ranges over the positive integers, and both series belong to the corresponding formal power series ring.",
+        "evidence": {
+          "audit_sha256": "886dc23766a486c5ab71654e3ef481d63c619e2a779a96effa666272a1d7077c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2cf74b61932043a8a3003315a5bbeb16e88d2ae3ee35f96d72663d5e8c3bded3"
+        },
+        "nonvacuity": "For every ring, dimension and parameter pair, the initial vector gives a starting state and the explicit successor rule determines every subsequent vector by recursion. This supplies a unique sequence for the antecedent.",
+        "preparer": "site-publication-16f44022804dc1373700958271ccc098f9475306",
+        "reviewer": "site-review-US93qSTK6yzA4z08xo9qZqT9iIpmurWGqgNl0ED2LVM",
+        "source_sha256": "0d07ff65f9b05c99657ed603727d88e07d2c8d208a6b279fd15531255a10f0fe",
+        "target_digest": "963fa89ae115580af551d39b9a6fb916ccf8cca5a32176018576c1766ee942ed"
+      },
       "source": {
         "authors": [
           "Rachel Perrier"
@@ -34,7 +58,7 @@
         "revision": "16f44022804dc1373700958271ccc098f9475306",
         "sha256": "0d07ff65f9b05c99657ed603727d88e07d2c8d208a6b279fd15531255a10f0fe"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "963fa89ae115580af551d39b9a6fb916ccf8cca5a32176018576c1766ee942ed"
     }
   }
