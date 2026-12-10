@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $K$ be any commutative ring with identity and let $k\\ge1$ be an integer. Choose $m_1,\\ldots,m_{k-1},a_1,\\ldots,a_{k-1}\\in K$. The coefficients $m_j$ are fixed in time (period one). Let $r_i^{(n)}\\in K$ for $1\\le i\\le k$ and integer $n\\ge-1$ have initial values",
+      "id": "coefficient-domain-and-quantifiers",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (K : Type*) [CommRing K] (d : ℕ) (m a : Fin d → K)\n    (r : ℕ → Fin (d + 1) → K),\n    PerrierPeriodOneRecurrence m a r →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "r_1^{(-1)}=1,\\qquad r_{j+1}^{(-1)}=a_j\\quad (1\\le j\\le k-1).",
+      "id": "initial-vector",
+      "lean_fragment": "  r 0 0 = 1 ∧ (∀ j, r 0 j.succ = a j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "r_1^{(n+1)}=r_k^{(n)},\\qquad\nr_{j+1}^{(n+1)}=r_j^{(n)}+m_jr_k^{(n)}\n\\quad(n\\ge -1,\\ 1\\le j\\le k-1).",
+      "id": "period-one-transition",
+      "lean_fragment": "  (∀ n, r (n + 1) 0 = r n (Fin.last d)) ∧\n  (∀ n j, r (n + 1) j.succ = r n j.castSucc + m j * r n (Fin.last d))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_i(t)=\\sum_{n\\ge 0}r_i^{(n-1)}t^n\\quad (1\\le i\\le k),",
+      "id": "shifted-series",
+      "lean_fragment": "noncomputable def perrierShiftedSeries {K : Type*} [CommRing K] {d : ℕ}\n    (r : ℕ → Fin (d + 1) → K) (j : Fin (d + 1)) : PowerSeries K :=\n  PowerSeries.mk (fun n => r n j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "D(t)=1-\\sum_{j=1}^{k-1}m_jt^{k-j}-t^k.",
+      "id": "common-denominator",
+      "lean_fragment": "noncomputable def perrierSeriesDenominator {K : Type*} [CommRing K] {d : ℕ}\n    (m : Fin d → K) : PowerSeries K :=\n  1 - ∑ j : Fin d, C (m j) * X^(d - j.val) - X^(d + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_1(t)&=\\frac{1+\\sum_{j=1}^{k-1}(a_j-m_j)t^{k-j}}{D(t)},\\\\",
+      "id": "first-coordinate-numerator",
+      "lean_fragment": "noncomputable def perrierFirstNumerator {K : Type*} [CommRing K] {d : ℕ}\n    (m a : Fin d → K) : PowerSeries K :=\n  1 + ∑ j : Fin d, C (a j - m j) * X^(d - j.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "R_k(t)&=\\frac{t^{k-1}+\\sum_{j=1}^{k-1}a_jt^{k-1-j}}{D(t)}.",
+      "id": "last-coordinate-numerator",
+      "lean_fragment": "noncomputable def perrierLastNumerator {K : Type*} [CommRing K] {d : ℕ}\n    (a : Fin d → K) : PowerSeries K :=\n  X^d + ∑ j : Fin d, C (a j) * X^(d - 1 - j.val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove both formulas as identities of formal power series in $K[[t]]$.\n\n$$\n\\begin{aligned}\nR_1(t)&=\\frac{1+\\sum_{j=1}^{k-1}(a_j-m_j)t^{k-j}}{D(t)},\\\\\nR_k(t)&=\\frac{t^{k-1}+\\sum_{j=1}^{k-1}a_jt^{k-1-j}}{D(t)}.\n\\end{aligned}\n$$\n\nThe quotients are defined because $D(0)=1$. In Lean, each identity is expressed by multiplying by $D(t)$.",
+      "id": "two-identity-conclusion",
+      "lean_fragment": "    PerrierPeriodOneRecurrence m a r →\n      perrierShiftedSeries r 0 * perrierSeriesDenominator m = perrierFirstNumerator m a ∧\n      perrierShiftedSeries r (Fin.last d) * perrierSeriesDenominator m = perrierLastNumerator a",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-16f44022804dc1373700958271ccc098f9475306",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states both identities for every sequence satisfying the given initial values and recurrence over a commutative ring with identity. It keeps the shift by one time step and expresses the two quotients as products by their invertible common denominator.",
+      "credit": "Rachel Perrier states both formulas as a conjecture in Section 5 of her 2026 article. The cited Trureturing theorem proves the two identities over commutative rings with identity. Perrier identifies her dissertation as background for the article.",
+      "motivation": "Perrier asks for the ordinary generating functions of the first and last coordinates of the period-one recurrence in higher dimensions. A common explicit denominator describes their shared recurrence, while the numerators describe the influence of the initial vector.",
+      "statement": "For the period-one recurrence, define the shifted ordinary generating functions and their proposed common denominator by\n\n$$\nR_i(t)=\\sum_{n\\ge 0}r_i^{(n-1)}t^n\\quad (1\\le i\\le k),\n\\qquad\nD(t)=1-\\sum_{j=1}^{k-1}m_jt^{k-j}-t^k.\n$$\n\nProve both formulas as identities of formal power series in $K[[t]]$.\n\n$$\n\\begin{aligned}\nR_1(t)&=\\frac{1+\\sum_{j=1}^{k-1}(a_j-m_j)t^{k-j}}{D(t)},\\\\\nR_k(t)&=\\frac{t^{k-1}+\\sum_{j=1}^{k-1}a_jt^{k-1-j}}{D(t)}.\n\\end{aligned}\n$$\n\nThe quotients are defined because $D(0)=1$. In Lean, each identity is expressed by multiplying by $D(t)$.",
+      "title": "Perrier’s conjecture on period-one generating functions"
+    },
+    "zh": {
+      "contribution": "冻结命题在任意含幺交换环上表述两条恒等式，适用于每个满足所给初值与周期一递推的序列。形式化沿用初始时刻负一的移位，并将两条商式写成乘以可逆公分母后的等式。",
+      "credit": "Rachel Perrier 在其二零二六年论文第五节同时提出两条公式。所引 Trureturing 定理证明含幺交换环上的两条恒等式。Perrier 在论文中说明这项研究源自其博士论文。",
+      "motivation": "Rachel Perrier 考察高维周期一递推的首、末坐标，提出它们的普通生成函数具有共同的显式分母。公分母反映共同的递推结构，两个分子刻画初始向量对相应坐标序列的影响。",
+      "statement": "对上述周期一递推，定义移位后的普通生成函数及两式的拟议公分母：\n\n$$\nR_i(t)=\\sum_{n\\ge 0}r_i^{(n-1)}t^n\\quad (1\\le i\\le k),\n\\qquad\nD(t)=1-\\sum_{j=1}^{k-1}m_jt^{k-j}-t^k.\n$$\n\n证明下列两个等式在形式幂级数环 $K[[t]]$ 中成立。\n\n$$\n\\begin{aligned}\nR_1(t)&=\\frac{1+\\sum_{j=1}^{k-1}(a_j-m_j)t^{k-j}}{D(t)},\\\\\nR_k(t)&=\\frac{t^{k-1}+\\sum_{j=1}^{k-1}a_jt^{k-1-j}}{D(t)}.\n\\end{aligned}\n$$\n\n由于 $D(0)=1$，两式的商在形式幂级数环中有定义。Lean 中将两式写成同乘 $D(t)$ 后的等式。",
+      "title": "Perrier 的周期一生成函数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-232614-8FF5-PerrierPeriodOneGeneratingFunctions",
+  "review_scope": {
+    "boundary_cases": "For dimension one the parameter family is empty. The two coordinate indices coincide and the first-coordinate transition keeps the sequence constant at one. The denominator is one minus the series variable, and both numerators are one.",
+    "correspondence": {
+      "conclusion": "The target asserts both product identities in the positive direction for each recurrence solution. The denominator has constant coefficient one, so each identity recovers its displayed quotient.",
+      "correspondence": "The two printed numerators and common denominator are expressed as finite sums, with the same signs and exponents after translating the indices. Multiplication by the common denominator gives the same two identities in formal power series.",
+      "definitions": "The source coordinate and parameter labels start at one. Lean starts these labels at zero and uses natural index zero for source time minus one. The series retains the paper’s initial vector as its constant coefficients.",
+      "hypotheses": "The coefficients are constant in time. The initial vector starts with one and then lists all initial parameters. At each step the last coordinate becomes the first, while each successor coordinate uses the preceding coordinate and its own fixed coefficient times the last.",
+      "reviewer": "site-review-US93qSTK6yzA4z08xo9qZqT9iIpmurWGqgNl0ED2LVM",
+      "scope": "The integral companion-matrix setting of the paper is included in the explicit commutative-ring generalization. The conjecture about the general scalar recurrence in equation seven and the classification question have separate source locations and conclusions.",
+      "source_statement": "Rachel Perrier, Section 5, printed pages 14 and 15, gives the period-one initial vector and recurrence and conjectures the two displayed generating functions on page 15. The shift is defined on pages 8 and 12."
+    },
+    "dependencies": "The target uses Mathlib formal power series and finite sums. The denominator is a unit by its constant coefficient, and the statement requires neither convergence nor a field structure. The fixed Trureturing result covers the same hypotheses and both identities.",
+    "domains": "The coefficient ring is any commutative ring with identity. Its elements are the recurrence parameters and sequence entries. The natural dimension parameter plus one ranges over the positive integers, and both series belong to the corresponding formal power series ring.",
+    "nonvacuity": "For every ring, dimension and parameter pair, the initial vector gives a starting state and the explicit successor rule determines every subsequent vector by recursion. This supplies a unique sequence for the antecedent.",
+    "preparer": "site-publication-16f44022804dc1373700958271ccc098f9475306",
+    "reviewer": "site-review-US93qSTK6yzA4z08xo9qZqT9iIpmurWGqgNl0ED2LVM",
+    "source_sha256": "0d07ff65f9b05c99657ed603727d88e07d2c8d208a6b279fd15531255a10f0fe",
+    "target_digest": "963fa89ae115580af551d39b9a6fb916ccf8cca5a32176018576c1766ee942ed"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Rachel Perrier"
+    ],
+    "locator": "Section 5, printed pp. 14–15, initial vector and period-one recurrence followed by the two conjectured formulas. The shift is defined on printed pp. 8 and 12.",
+    "path": "README.md",
+    "prior_credit": "Rachel Perrier states both formulas as a conjecture in the cited paper. The pinned Trureturing formalization proves both identities over arbitrary commutative rings. Perrier’s paper says that the work grew out of her dissertation.",
+    "revision": "16f44022804dc1373700958271ccc098f9475306",
+    "sha256": "0d07ff65f9b05c99657ed603727d88e07d2c8d208a6b279fd15531255a10f0fe"
+  },
+  "source_digest": "0d07ff65f9b05c99657ed603727d88e07d2c8d208a6b279fd15531255a10f0fe",
+  "sources": {
+    "README.md": {
+      "sha256": "0d07ff65f9b05c99657ed603727d88e07d2c8d208a6b279fd15531255a10f0fe"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Inverse\n\nopen PowerSeries\nopen scoped BigOperators\n\ndef PerrierPeriodOneRecurrence {K : Type*} [CommRing K] {d : ℕ}\n    (m a : Fin d → K) (r : ℕ → Fin (d + 1) → K) : Prop :=\n  r 0 0 = 1 ∧ (∀ j, r 0 j.succ = a j) ∧\n  (∀ n, r (n + 1) 0 = r n (Fin.last d)) ∧\n  (∀ n j, r (n + 1) j.succ = r n j.castSucc + m j * r n (Fin.last d))\n\nnoncomputable def perrierShiftedSeries {K : Type*} [CommRing K] {d : ℕ}\n    (r : ℕ → Fin (d + 1) → K) (j : Fin (d + 1)) : PowerSeries K :=\n  PowerSeries.mk (fun n => r n j)\n\nnoncomputable def perrierSeriesDenominator {K : Type*} [CommRing K] {d : ℕ}\n    (m : Fin d → K) : PowerSeries K :=\n  1 - ∑ j : Fin d, C (m j) * X^(d - j.val) - X^(d + 1)\n\nnoncomputable def perrierFirstNumerator {K : Type*} [CommRing K] {d : ℕ}\n    (m a : Fin d → K) : PowerSeries K :=\n  1 + ∑ j : Fin d, C (a j - m j) * X^(d - j.val)\n\nnoncomputable def perrierLastNumerator {K : Type*} [CommRing K] {d : ℕ}\n    (a : Fin d → K) : PowerSeries K :=\n  X^d + ∑ j : Fin d, C (a j) * X^(d - 1 - j.val)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (K : Type*) [CommRing K] (d : ℕ) (m a : Fin d → K)\n    (r : ℕ → Fin (d + 1) → K),\n    PerrierPeriodOneRecurrence m a r →\n      perrierShiftedSeries r 0 * perrierSeriesDenominator m = perrierFirstNumerator m a ∧\n      perrierShiftedSeries r (Fin.last d) * perrierSeriesDenominator m = perrierLastNumerator a\n",
+    "state": "preparing",
+    "target_digest": "963fa89ae115580af551d39b9a6fb916ccf8cca5a32176018576c1766ee942ed"
+  },
+  "target_id": "proposition"
+}

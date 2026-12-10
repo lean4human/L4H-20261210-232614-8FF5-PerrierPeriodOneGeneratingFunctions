@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The dimension parameter can be zero, which denotes source dimension one. The two parameter functions then have empty domain, with one coordinate at each time.",
+      "clause": "coefficient-domain-and-quantifiers",
+      "conclusion": "The implication discharges the two generating-function identities for each sequence satisfying that predicate, with the same fixed parameters in both identities.",
+      "definitions": "The natural Lean dimension parameter is one less than the source dimension. Source sequence and parameter labels start at one, while Lean labels start at zero.",
+      "dependencies": "The integral case studied in the paper is an instance of the chosen ring domain. Ring operations suffice for the recurrence and the power-series products.",
+      "hypotheses": "The parameters and sequence entries lie in the coefficient ring. The recurrence predicate supplies the initial vector and both kinds of transition.",
+      "nonvacuity": "For every parameter pair there is a starting vector and a well-defined next-vector map. Iterating this map realizes the hypothesis at every dimension.",
+      "quantifiers": "The target quantifies over the ring, positive dimension, both fixed parameter vectors and every sequence satisfying the specified recurrence.",
+      "scope_and_credit": "The coefficient-ring generalization is explicit in the Lean4Human statement and the Trureturing formalization. Perrier’s Section 5 supplies the period-one recurrence and the conjectured formulas.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension one, only the first entry exists and is set equal to one. The universal condition on successor coordinates then ranges over the empty set.",
+      "clause": "initial-vector",
+      "conclusion": "The two initial-value conjuncts ensure the shifted generating functions have the constant coefficients of the prescribed initial vector.",
+      "definitions": "Lean time zero is source time minus one. The zeroth Lean coordinate represents source coordinate one. For a zero-based parameter index with value j, its Lean successor represents the one-based source coordinate j plus two.",
+      "dependencies": "The first-coordinate index and the successor indices partition the finite coordinate type. The initial clause uses no division or auxiliary sequences.",
+      "hypotheses": "The first entry is the ring identity and the entries after it are exactly the initial parameter vector, in the same order as printed on page 14.",
+      "nonvacuity": "Assign the ring identity to the first coordinate and the given parameter value to each successor coordinate. These assignments specify one vector.",
+      "quantifiers": "The first coordinate has its prescribed value at source time minus one, and the second initial clause applies to every remaining coordinate.",
+      "scope_and_credit": "These are the coordinate initial values in Perrier’s Section 5, printed page 14. The eigenvalue notation there merely accompanies the matrix construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With one coordinate, the first rule sends it to itself and the successor-coordinate rule has no instances. The sole coordinate stays equal to one.",
+      "clause": "period-one-transition",
+      "conclusion": "The next first entry equals the old last entry. Each other next entry equals the old preceding entry plus its fixed multiplier times the old last entry.",
+      "definitions": "Fin.last selects the final coordinate. The finite successor selects the coordinate being updated, and castSucc selects its immediate predecessor in the same vector.",
+      "dependencies": "The update uses only ring addition and multiplication. The two rules implement the corresponding coordinate equations from the paper’s constant companion matrix.",
+      "hypotheses": "The current vector supplies the last coordinate and each immediate predecessor. Each multiplier is a fixed component of the parameter function and is reused at every step.",
+      "nonvacuity": "Every coordinate of the next vector is explicitly determined from the current vector by one of the two rules, so the recursion is always defined.",
+      "quantifiers": "Both rules apply at every source time from minus one onward. The successor-coordinate rule also quantifies over the remaining coordinates, while the first rule holds independently of that coordinate index.",
+      "scope_and_credit": "Perrier prints the period-one specialization on page 14 and these two coordinate rules at the start of page 15. This clause concerns the coordinate sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The coefficient at exponent zero is defined because the original sequence starts at time minus one. At dimension one the same constructor is used at the unique coordinate.",
+      "clause": "shifted-series",
+      "conclusion": "The exponent-zero coefficient is the initial value. Subsequent coefficients use the successive source states with the same shift for every coordinate.",
+      "definitions": "The coefficient of the nth power is the same coordinate at paper time n minus one. Lean stores this entry at its natural time n and passes that function to the power-series constructor.",
+      "dependencies": "Mathlib’s formal power series constructor encodes the sequence directly. An indeterminate and the coefficient function suffice for this definition.",
+      "hypotheses": "All coefficient values lie in the ring and the sequence includes the initial vector. No recurrence law is needed to form the series itself.",
+      "nonvacuity": "The recurrence produces every input coefficient for the constructor, and a formal power series is determined by that coefficient function.",
+      "quantifiers": "The series is available for each coordinate, and its coefficient rule applies to every natural power beginning at zero.",
+      "scope_and_credit": "Perrier explicitly uses this shift on pages 8 and 12. The opening of the higher-dimensional construction on page 14 carries that convention forward.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The dimension-one denominator is one minus the indeterminate, since there are no multiplier terms and the last exponent is one.",
+      "clause": "common-denominator",
+      "conclusion": "The constant coefficient is one, so the common denominator is a unit in formal power series and may be multiplied into both displayed quotients.",
+      "definitions": "The denominator starts with one, subtracts each multiplier at the power given by the dimension minus its source label, and subtracts the power equal to the dimension.",
+      "dependencies": "The constant-series map embeds the parameters. The ordinary formal power series unit criterion applies to the resulting denominator over the coefficient ring.",
+      "hypotheses": "Every multiplier label is strictly below the positive dimension. Thus its exponent and the final monomial exponent are positive.",
+      "nonvacuity": "The finite sum is defined for every multiplier vector. Its positive powers guarantee the unit constant term in every allowed ring.",
+      "quantifiers": "The common denominator is defined for each positive dimension and every fixed multiplier vector, and used for both endpoint identities.",
+      "scope_and_credit": "Both fractions on Perrier’s printed page 15 have this denominator. Reordering the printed monomials into the finite sum preserves every sign and exponent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension one the sum is empty and the numerator is one. At larger dimensions every exponent within the sum is at least one.",
+      "clause": "first-coordinate-numerator",
+      "conclusion": "The first coordinate’s shifted generating function times the common denominator equals this numerator, yielding the first quotient on the printed page.",
+      "definitions": "Its constant term is one. Each other term is the corresponding initial parameter minus the multiplier, at the same exponent used for that multiplier in the denominator.",
+      "dependencies": "The finite sum uses the constant-series map and positive powers of the indeterminate. Recovering the quotient uses invertibility of the common denominator.",
+      "hypotheses": "The two parameter functions have the same finite index type. Their pointwise differences use subtraction in the chosen commutative ring.",
+      "nonvacuity": "Any initial vector and fixed multiplier vector give this numerator. The recurrence sequence exists for the same parameters by iteration.",
+      "quantifiers": "Every fixed pair of parameter vectors determines the numerator in the first-coordinate formula. Its sum ranges over all multiplier labels.",
+      "scope_and_credit": "This finite sum matches Perrier’s first displayed quotient on page 15, including the sign of the initial-parameter difference and the final constant one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At dimension one the leading monomial is one and the remaining terms form an empty sum. In higher dimensions the final parameter is the constant coefficient.",
+      "clause": "last-coordinate-numerator",
+      "conclusion": "The last coordinate’s shifted generating function times the common denominator equals this numerator and hence yields the second printed quotient.",
+      "definitions": "The leading monomial has exponent one below the dimension. Each remaining coefficient is its initial parameter with exponent one below the corresponding denominator exponent.",
+      "dependencies": "The constant-series map embeds the initial parameters. The bound for each finite parameter index makes Lean’s natural subtraction agree with the printed exponent.",
+      "hypotheses": "Each parameter label is at most one below the source dimension, so every exponent of a summand is nonnegative, including the zero exponent at the final label.",
+      "nonvacuity": "Every initial vector supplies the required finite list of coefficients, including the empty list in dimension one, and the recurrence determines the last-coordinate sequence.",
+      "quantifiers": "Every initial parameter vector determines the numerator in the last-coordinate formula. The sum includes every entry after the first coordinate.",
+      "scope_and_credit": "The last-coordinate numerator is the second numerator on printed page 15 of Perrier’s article, with the monic leading term and the original order of coefficients.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In dimension one the two coordinates coincide and both products require the same result. The empty sums give the geometric series for the constant-one sequence.",
+      "clause": "two-identity-conclusion",
+      "conclusion": "Both equations put the shifted series times the common denominator on the left and the appropriate numerator on the right, proving the direction of both printed assertions.",
+      "definitions": "The endpoints are Lean coordinate zero and the final finite index. Their series use the initial-time shift and share the denominator from the preceding definition.",
+      "dependencies": "The formal power-series unit criterion relates each product to its quotient. The fixed Trureturing theorem has the same conjunction using definitionally matching expressions.",
+      "hypotheses": "The implication takes the full recurrence predicate as its premise. The denominator is a unit by construction, so its invertibility adds no premise.",
+      "nonvacuity": "The initial vector and explicit coordinate updates give a recurrence solution for each parameter choice. The denominator’s unit constant coefficient makes both quotients well-defined.",
+      "quantifiers": "For every ring, dimension and recurrence solution under consideration, the conclusion asserts the first and last identities together.",
+      "scope_and_credit": "Perrier conjectures both identities together on page 15. The pinned Trureturing theorem establishes precisely those identities. The two following questions in Section 5 have distinct conclusions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2cf74b61932043a8a3003315a5bbeb16e88d2ae3ee35f96d72663d5e8c3bded3",
+  "repository": "lean4human/L4H-20261210-232614-8FF5-PerrierPeriodOneGeneratingFunctions",
+  "reviewer_operation": "site-review-US93qSTK6yzA4z08xo9qZqT9iIpmurWGqgNl0ED2LVM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The checked passages are the integral companion-matrix context, the shifted series on printed pages 8 and 12, the period-one initial vector and transitions on pages 14 and 15, and the two displayed quotients in Perrier’s first conjecture on page 15. The frozen target includes both branches, the full initial and transition rules and the prescribed shift. The ring generalization includes the source setting, and the denominator’s unit constant term makes the product and quotient forms equivalent. The next conjecture about equation seven and the classification question are separately stated on the same page.",
+  "source_digest": "0d07ff65f9b05c99657ed603727d88e07d2c8d208a6b279fd15531255a10f0fe",
+  "target_id": "proposition"
+}
